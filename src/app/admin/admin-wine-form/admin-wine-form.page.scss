@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+/* ✅ header sticky para que quede fijo arriba */
+.form-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Header consistente */
+ion-toolbar {
+  --background: #050509;
+  --color: #fff;
+}
+
+.form-page {
+  /* ✅ clave: NO 100vh (para que el footer quede al final del scroll real) */
+  min-height: auto;
+
+  padding: 10px 16px 46px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Loading centrado */
+.loading-wrap {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.loading-spinner {
+  width: 56px;
+  height: 56px;
+  --color: #ffffff;
+}
+
+/* Error */
+.error-item {
+  --background: rgba(185, 28, 28, 0.12);
+  --color: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* Form items */
+ion-item {
+  --background: #0c0c12;
+  --color: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+ion-item::part(native) {
+  align-items: center;
+  min-height: 58px;
+}
+
+ion-label {
+  color: #d9c9a6 !important;
+  font-weight: 800;
+}
+
+ion-input,
+ion-textarea {
+  color: #ffffff;
+}
+
+ion-textarea {
+  min-height: 90px;
+}
+
+ion-toggle {
+  --track-background: rgba(255, 255, 255, 0.15);
+  --track-background-checked: rgba(245, 184, 65, 0.4);
+  --handle-background: #ffffff;
+  --handle-background-checked: #f5b841;
+}
+
+/* Botón Save */
+ion-button {
+  --border-radius: 999px;
+  text-transform: none;
+  font-weight: 800;
+}
+
+ion-button.save-btn {
+  --background: linear-gradient(135deg, #f5b841 0%, #d87b24 45%, #8d1b2b 100%);
+  --color: #201010;
+  --box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+
+.bottom-spacer {
+  height: 24px;
+}

@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+.seller-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+ion-toolbar {
+  --background: #050509;
+  --color: #fff;
+}
+
+ion-content {
+  --background: transparent;
+}
+
+.seller-body {
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 72px) 16px 40px;
+}
+
+/* Loading */
+.loading-wrap {
+  min-height: 30vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.loading-spinner {
+  width: 56px;
+  height: 56px;
+  --color: #ffffff;
+}
+
+/* Error */
+.error-item {
+  --background: rgba(185, 28, 28, 0.12);
+  --color: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* Cards */
+ion-item.product-card,
+ion-item.note-card {
+  --background: #0c0c12;
+  --color: #ffffff;
+  border-radius: 14px;
+  --border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  margin-bottom: 12px;
+}
+
+ion-item.product-card::part(native),
+ion-item.note-card::part(native) {
+  align-items: flex-start;
+}
+
+/* Thumbnail */
+ion-thumbnail {
+  --size: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+ion-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Title + meta */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.meta {
+  color: #b5b5b5;
+  font-size: 13px;
+}
+
+/* Badges */
+ion-badge {
+  background: rgba(245, 184, 65, 0.18);
+  color: #f5b841;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 800;
+}
+
+.badge-wine {
+  background: #008b2a;
+  color: #fff;
+}
+
+.badge-cheese {
+  background: #f4c430;
+  color: #000;
+}
+
+/* Note */
+.note-label {
+  color: #d9c9a6;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+ion-textarea.note-textarea {
+  --background: #1c1c1c;
+  --color: #fff;
+  --placeholder-color: #777;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+/* Actions */
+.actions {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bottom-spacer {
+  height: 24px;
+}

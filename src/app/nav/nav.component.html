@@ -1,0 +1,108 @@
+<!-- MENÚ LATERAL -->
+<ion-menu contentId="main-content" type="overlay">
+  <ion-content class="ion-padding">
+    <ion-list>
+      <ion-item routerLink="/home">Home</ion-item>
+
+      <ion-item
+        routerLink="/login"
+        *ngIf="(auth.isAuthenticated$ | async) === false"
+      >
+        Login
+      </ion-item>
+
+      <ion-item
+        routerLink="/admin-dashboard"
+        *ngIf="(auth.isAuthenticated$ | async) && (auth.isAdmin$ | async)"
+      >
+        Admin Dashboard
+      </ion-item>
+
+      <!-- Seller Dashboard (Admin o Seller) -->
+      <ion-item
+        routerLink="/seller-dashboard"
+        *ngIf="(auth.isAuthenticated$ | async) && (auth.isSellerOrAdmin$ | async)"
+      >
+        Seller Dashboard
+      </ion-item>
+
+      <ion-item routerLink="/catalog">Catalog</ion-item>
+      <ion-item routerLink="/ai-history">History</ion-item>
+      <ion-item routerLink="/ai-pairings">Recommendations</ion-item>
+      <ion-item routerLink="/contact">Contact</ion-item>
+      <ion-item routerLink="/aboutus">About Us</ion-item>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<ion-header class="main-header">
+  <ion-toolbar color="dark">
+
+    <ion-buttons slot="start" class="mobile-menu">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class="brand-title">
+      Maison
+      <img src="assets/icon/ms.png" class="ms">
+      Saveurs
+    </ion-title>
+
+    <ion-buttons slot="end" class="desktop-menu">
+      <ion-button routerLink="/home">Home</ion-button>
+
+      <ion-button
+        routerLink="/login"
+        *ngIf="(auth.isAuthenticated$ | async) === false"
+      >
+        Login
+      </ion-button>
+
+      <ion-button
+        routerLink="/admin-dashboard"
+        *ngIf="(auth.isAuthenticated$ | async) && (auth.isAdmin$ | async)"
+      >
+        Admin
+      </ion-button>
+
+      <!-- Seller (Admin o Seller) -->
+      <ion-button
+        routerLink="/seller-dashboard"
+        *ngIf="(auth.isAuthenticated$ | async) && (auth.isSellerOrAdmin$ | async)"
+      >
+        Seller
+      </ion-button>
+
+      <ion-button routerLink="/catalog">Catalog</ion-button>
+      <ion-button routerLink="/ai-history">History</ion-button>
+      <ion-button routerLink="/ai-pairings">Recommendations</ion-button>
+      <ion-button routerLink="/wishlist">Wishlist</ion-button>
+      <ion-button routerLink="/contact">Contact</ion-button>
+      <ion-button routerLink="/aboutus">About Us</ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-button
+        *ngIf="(auth.isAuthenticated$ | async)"
+        class="user-menu-button"
+        (click)="toggleMenu($event)"
+      >
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+
+  <div
+    *ngIf="showMenu"
+    class="user-menu"
+    (mouseleave)="onMouseLeaveMenu()"
+  >
+    <p><strong>{{ (auth.userProfile$ | async)?.name }}</strong></p>
+    <p>{{ (auth.userProfile$ | async)?.email }}</p>
+
+    <button routerLink="/profile">Profile</button>
+    <button (click)="auth.logout()">Logout</button>
+  </div>
+
+</ion-header>

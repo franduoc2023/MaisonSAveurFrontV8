@@ -1,0 +1,54 @@
+:host { display: block; background: #050509; }
+
+.seller-header { position: sticky; top: 0; z-index: 999; }
+
+ion-toolbar { --background: #050509; --color: #ffffff; }
+
+.seller-body {
+  min-height: 100vh;
+  padding: 14px 16px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.seller-title-card {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 8px auto 10px;
+  max-width: 520px;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.seller-subtitle {
+  text-align: center;
+  color: #d9c9a6;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.seller-card {
+  background: radial-gradient(circle at top left, rgba(245,184,65,.08) 0%, transparent 45%), #0c0c12;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+}
+
+ion-list { background: transparent; }
+
+ion-item {
+  --background: transparent;
+  --color: #fff;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+  --border-color: rgba(255,255,255,0.06);
+}
+
+ion-item h2 { font-weight: 800; margin: 0 0 2px; }
+ion-item p { margin: 0; font-size: 13px; color: #b5b5b5; }
+
+.bottom-spacer { height: 24px; }

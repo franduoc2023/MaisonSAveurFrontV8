@@ -1,0 +1,97 @@
+<div class="cms-home-page">
+
+  <ion-header class="form-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/admin-dashboard"></ion-back-button>
+      </ion-buttons>
+
+      <ion-title>Home CMS</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button class="save-btn" (click)="save()" [disabled]="saving || loading">
+          Save
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="admin-page">
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-wrap">
+      <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+      <p>Loading...</p>
+    </div>
+
+    <!-- Error -->
+    <ion-item *ngIf="error" class="error-item" lines="none">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </ion-item>
+
+    <!-- Form -->
+    <form *ngIf="!loading" [formGroup]="form">
+
+      <ion-item>
+        <ion-label position="stacked">Hero Title</ion-label>
+        <ion-input formControlName="heroTitle"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Hero Subtitle</ion-label>
+        <ion-input formControlName="heroSubtitle"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Hero Background Image (URL)</ion-label>
+        <ion-input formControlName="heroBackgroundImage"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Promo Message</ion-label>
+        <ion-textarea formControlName="promoMessage"></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Banner Top Text</ion-label>
+        <ion-input formControlName="bannerTopText"></ion-input>
+      </ion-item>
+
+      <!-- Featured IDs -->
+      <ion-card class="featured-card">
+        <ion-card-header>
+          <ion-card-title>Featured Product IDs</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div formArrayName="featuredProductIds">
+            <ion-item
+              *ngFor="let ctrl of featuredProductIds.controls; let i = index"
+              class="featured-item"
+              lines="none">
+
+              <ion-label position="stacked">Product ID #{{ i + 1 }}</ion-label>
+              <ion-input [formControlName]="i"></ion-input>
+
+              <ion-button
+                slot="end"
+                fill="clear"
+                color="danger"
+                (click)="removeFeaturedId(i)">
+                Remove
+              </ion-button>
+
+            </ion-item>
+          </div>
+
+          <ion-button class="add-btn" expand="block" (click)="addFeaturedId()">
+            Add Featured Product
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="bottom-spacer"></div>
+    </form>
+
+  </div>
+</div>

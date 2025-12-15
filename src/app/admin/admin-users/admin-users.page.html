@@ -1,0 +1,73 @@
+<div class="admin-users-page">
+
+  <ion-header class="admin-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/admin-dashboard"></ion-back-button>
+      </ion-buttons>
+
+      <ion-title>Users & Roles</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button (click)="load()" [disabled]="loading">Refresh</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="admin-page">
+
+    <!-- Search -->
+    <ion-searchbar
+      class="admin-search"
+      placeholder="Search user by name, email, role..."
+      [value]="query"
+      (ionInput)="query = $any($event.target).value">
+    </ion-searchbar>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-wrap">
+      <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+      <p>Loading...</p>
+    </div>
+
+    <!-- Error -->
+    <ion-item *ngIf="error" class="error-item" lines="none">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </ion-item>
+
+    <!-- List -->
+    <ion-list *ngIf="!loading && !error" class="admin-list">
+      <ion-item *ngFor="let u of filteredItems" class="admin-item" lines="none">
+
+        <ion-label>
+          <h2>
+            {{ u.displayName || u.email || u.id }}
+            <ion-badge *ngIf="isCurrentUser(u)" color="primary">You</ion-badge>
+          </h2>
+
+          <p class="meta">ID: {{ u.id }}</p>
+          <p class="meta">Role: <b class="role">{{ u.role }}</b></p>
+
+          <p *ngIf="isCurrentUser(u)" class="meta">
+            (Your role cannot be edited)
+          </p>
+        </ion-label>
+
+        <ion-select
+          class="role-select"
+          interface="popover"
+          [value]="u.role"
+          [disabled]="isCurrentUser(u)"
+          (ionChange)="changeRole(u, $event.detail.value)">
+          <ion-select-option *ngFor="let r of roleOptions" [value]="r">
+            {{ r }}
+          </ion-select-option>
+        </ion-select>
+
+      </ion-item>
+    </ion-list>
+
+    <div class="bottom-spacer"></div>
+  </div>
+
+</div>

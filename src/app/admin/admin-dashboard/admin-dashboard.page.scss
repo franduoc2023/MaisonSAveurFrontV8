@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+/* ✅ header sticky */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+ion-toolbar {
+  --background: #050509;
+  --color: #ffffff;
+}
+
+.admin-page {
+  min-height: 100vh;
+  padding: 14px 16px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.admin-title-card {
+  position: relative;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 8px auto 10px;
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.admin-subtitle {
+  text-align: center;
+  color: #d9c9a6;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.admin-card {
+  background: radial-gradient(
+      circle at top left,
+      rgba(245, 184, 65, 0.08) 0%,
+      transparent 45%
+    ),
+    #0c0c12;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #ffffff;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+  --border-color: rgba(255, 255, 255, 0.06);
+}
+
+ion-item::part(native) {
+  min-height: 58px;
+  align-items: center;
+}
+
+ion-item h2 {
+  font-weight: 800;
+  margin: 0 0 2px;
+  color: #ffffff;
+}
+
+ion-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #b5b5b5;
+}
+
+.bottom-spacer {
+  height: 24px;
+}

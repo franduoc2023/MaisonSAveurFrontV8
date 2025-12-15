@@ -1,0 +1,78 @@
+<div class="seller-products-page">
+
+  <ion-header class="seller-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/seller-dashboard"></ion-back-button>
+      </ion-buttons>
+
+      <ion-title>Seller Products</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button (click)="load()" [disabled]="loading">Refresh</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="seller-body">
+
+    <ion-searchbar
+      class="seller-search"
+      placeholder="Search by name, origin, id..."
+      [value]="query"
+      (ionInput)="query = $event.detail.value || ''">
+    </ion-searchbar>
+
+    <ion-segment
+      class="seller-segment"
+      [value]="filterType"
+      (ionChange)="onSegmentChange($event.detail.value)">
+      <ion-segment-button value="ALL">All</ion-segment-button>
+      <ion-segment-button value="WINE">Wines</ion-segment-button>
+      <ion-segment-button value="CHEESE">Cheeses</ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="loading" class="loading-wrap">
+      <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+      <p>Loading...</p>
+    </div>
+
+    <ion-item *ngIf="error" class="error-item" lines="none">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </ion-item>
+
+    <ion-item *ngIf="!loading && !error" class="count-item" lines="none">
+      <ion-label><b>{{ filteredItems.length }}</b> result(s)</ion-label>
+    </ion-item>
+
+    <ion-list *ngIf="!loading && !error" class="seller-list">
+      <ion-item
+        *ngFor="let item of filteredItems; trackBy: trackById"
+        class="seller-item"
+        lines="none">
+
+        <ion-thumbnail slot="start">
+          <img [src]="item.imageUrl" />
+        </ion-thumbnail>
+
+        <ion-label (click)="open(item)" class="clickable">
+          <h2>
+            {{ item.nameEn }}
+            <ion-badge [ngClass]="item.type === 'WINE' ? 'badge-wine' : 'badge-cheese'">
+              {{ item.type }}
+            </ion-badge>
+          </h2>
+          <p class="meta">{{ item.origin }} • ${{ item.price }}</p>
+          <p *ngIf="!item.available" class="not-available">Not available</p>
+        </ion-label>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" (click)="open(item)">Open</ion-button>
+        </ion-buttons>
+
+      </ion-item>
+    </ion-list>
+
+    <div class="bottom-spacer"></div>
+  </div>
+</div>

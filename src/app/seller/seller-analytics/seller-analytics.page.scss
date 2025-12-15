@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+.seller-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+ion-toolbar {
+  --background: #050509;
+  --color: #fff;
+}
+
+ion-content {
+  --background: transparent;
+}
+
+.seller-body {
+  min-height: 100vh;
+  padding: calc(env(safe-area-inset-top) + 72px) 16px 40px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Loading */
+.loading-wrap {
+  min-height: 30vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.loading-spinner {
+  width: 56px;
+  height: 56px;
+  --color: #ffffff;
+}
+
+/* Error */
+.error-item {
+  --background: rgba(185, 28, 28, 0.12);
+  --color: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* List */
+ion-list.seller-list {
+  background: transparent;
+}
+
+ion-item.seller-item {
+  --background: #0c0c12;
+  --color: #ffffff;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  --border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+ion-item.seller-item::part(native) {
+  align-items: center;
+  min-height: 72px;
+}
+
+.title {
+  margin: 0;
+}
+
+.meta {
+  color: #b5b5b5;
+  font-size: 13px;
+}
+
+/* Badge */
+ion-badge.count-badge {
+  font-size: 0.9rem;
+  background: rgba(245, 184, 65, 0.18);
+  color: #f5b841;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 900;
+}
+
+/* Empty */
+.empty-item {
+  --background: transparent;
+  --color: #d9c9a6;
+  border: 1px dashed rgba(217, 201, 166, 0.25);
+  border-radius: 14px;
+}
+
+.bottom-spacer {
+  height: 24px;
+}

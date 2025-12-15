@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+/* ✅ header fijo (sticky) */
+.form-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Header consistente */
+ion-toolbar {
+  --background: #050509;
+  --color: #ffffff;
+}
+
+.admin-page {
+  /* ✅ CLAVE: NO 100vh */
+  min-height: auto;
+
+  padding: 10px 16px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Loading */
+.loading-wrap {
+  min-height: 35vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.loading-spinner {
+  width: 56px;
+  height: 56px;
+  --color: #ffffff;
+}
+
+/* Error */
+.error-item {
+  --background: rgba(185, 28, 28, 0.12);
+  --color: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* Inputs como card */
+ion-item {
+  --background: #0c0c12;
+  --color: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+ion-item::part(native) {
+  align-items: center;
+  min-height: 58px;
+}
+
+ion-label {
+  color: #d9c9a6 !important;
+  font-weight: 800;
+}
+
+ion-input,
+ion-textarea {
+  color: #ffffff;
+}
+
+ion-textarea {
+  min-height: 90px;
+}
+
+/* Card featured products */
+ion-card.featured-card {
+  background: radial-gradient(
+      circle at top left,
+      rgba(245, 184, 65, 0.08) 0%,
+      transparent 45%
+    ),
+    #0c0c12;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  margin-top: 12px;
+}
+
+ion-card-title {
+  color: #f5b841;
+  font-weight: 900;
+}
+
+/* Items del array un poco más livianos */
+ion-item.featured-item {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Botones */
+ion-button {
+  --border-radius: 999px;
+  text-transform: none;
+  font-weight: 800;
+}
+
+ion-button.save-btn {
+  --background: linear-gradient(135deg, #f5b841 0%, #d87b24 45%, #8d1b2b 100%);
+  --color: #201010;
+  --box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+
+ion-button.add-btn {
+  --background: #1b1010;
+  --color: #f7f1e6;
+  --box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+  margin-top: 12px;
+}
+
+.bottom-spacer {
+  height: 24px;
+}

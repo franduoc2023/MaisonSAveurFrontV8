@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  background: #050509;
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+ion-toolbar {
+  --background: #050509;
+  --color: #fff;
+}
+
+.admin-page {
+  min-height: auto;
+
+  padding: 10px 16px 40px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Searchbar oscuro */
+ion-searchbar.admin-search {
+  --background: #1c1c1c;
+  --color: #fff;
+  --placeholder-color: #777;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* Loading */
+.loading-wrap {
+  min-height: 30vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.loading-spinner {
+  width: 56px;
+  height: 56px;
+  --color: #ffffff;
+}
+
+/* Error */
+.error-item {
+  --background: rgba(185, 28, 28, 0.12);
+  --color: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* Lista */
+ion-list.admin-list {
+  background: transparent;
+}
+
+ion-item.admin-item {
+  --background: #0c0c12;
+  --color: #ffffff;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  --border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+ion-item.admin-item::part(native) {
+  align-items: center;
+  min-height: 76px;
+}
+
+ion-item h2 {
+  font-weight: 900;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: #b5b5b5;
+}
+
+.role {
+  color: #f5b841;
+}
+
+/* Select */
+ion-select.role-select {
+  --placeholder-color: #b5b5b5;
+  color: #f5b841;
+  font-weight: 900;
+  min-width: 140px;
+}
+
+/* Spacer final */
+.bottom-spacer {
+  height: 24px;
+}
+

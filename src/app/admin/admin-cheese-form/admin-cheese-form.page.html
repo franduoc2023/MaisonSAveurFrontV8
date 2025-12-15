@@ -1,0 +1,99 @@
+<div class="cheese-form-page">
+
+  <ion-header class="form-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/admin-products"></ion-back-button>
+      </ion-buttons>
+
+      <ion-title>{{ isEdit ? 'Edit Cheese' : 'Create Cheese' }}</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button class="save-btn" (click)="save()" [disabled]="saving || loading">
+          Save
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="form-page">
+
+    <div *ngIf="loading" class="loading-wrap">
+      <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+      <p>Loading...</p>
+    </div>
+
+    <ion-item *ngIf="error" class="error-item" lines="none">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </ion-item>
+
+    <form *ngIf="!loading" [formGroup]="form">
+
+      <ion-item>
+        <ion-label position="stacked">Name (EN)</ion-label>
+        <ion-input formControlName="nameEn"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Name (FR)</ion-label>
+        <ion-input formControlName="nameFr"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Description (EN)</ion-label>
+        <ion-textarea formControlName="descriptionEn"></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Description (FR)</ion-label>
+        <ion-textarea formControlName="descriptionFr"></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Image URL</ion-label>
+        <ion-input formControlName="imageUrl"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Origin</ion-label>
+        <ion-input formControlName="origin"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Cheese Type</ion-label>
+        <ion-select formControlName="type" interface="popover">
+          <ion-select-option *ngFor="let t of cheeseTypes" [value]="t">
+            {{ t }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Flavors</ion-label>
+        <ion-select formControlName="flavors" multiple="true" interface="popover">
+          <ion-select-option *ngFor="let f of cheeseFlavors" [value]="f">
+            {{ f }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Intensity</ion-label>
+        <ion-input type="number" formControlName="intensity" min="0"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Price</ion-label>
+        <ion-input type="number" formControlName="price" min="0"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Available</ion-label>
+        <ion-toggle formControlName="available"></ion-toggle>
+      </ion-item>
+
+      <div class="bottom-spacer"></div>
+    </form>
+
+  </div>
+</div>

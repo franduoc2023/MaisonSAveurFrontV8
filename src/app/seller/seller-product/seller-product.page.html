@@ -1,0 +1,78 @@
+<div class="seller-product-page">
+
+  <ion-header class="seller-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/seller-products"></ion-back-button>
+      </ion-buttons>
+
+      <ion-title>Product</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content fullscreen="true">
+    <div class="seller-body">
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="loading-wrap">
+        <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+        <p>Loading...</p>
+      </div>
+
+      <!-- Error -->
+      <ion-item *ngIf="error" class="error-item" lines="none">
+        <ion-text color="danger">{{ error }}</ion-text>
+      </ion-item>
+
+      <!-- Content -->
+      <ng-container *ngIf="!loading && product">
+
+        <ion-item lines="none" class="product-card">
+          <ion-thumbnail slot="start">
+            <img [src]="product.imageUrl" />
+          </ion-thumbnail>
+
+          <ion-label>
+            <h2 class="title">
+              {{ product.nameEn }}
+              <ion-badge [ngClass]="product.type === 'WINE' ? 'badge-wine' : 'badge-cheese'">
+                {{ product.type }}
+              </ion-badge>
+            </h2>
+
+            <p class="meta">{{ product.origin }}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item class="note-card" lines="none">
+          <ion-label position="stacked" class="note-label">Seller Note</ion-label>
+          <ion-textarea
+            class="note-textarea"
+            rows="6"
+            [(ngModel)]="noteText"
+            placeholder="Write your recommendation note here...">
+          </ion-textarea>
+        </ion-item>
+
+        <div class="actions">
+          <ion-button expand="block" (click)="saveNote()" [disabled]="saving">
+            Save note
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            color="danger"
+            fill="outline"
+            *ngIf="note"
+            (click)="deleteNote()"
+            [disabled]="saving">
+            Delete note
+          </ion-button>
+        </div>
+
+        <div class="bottom-spacer"></div>
+      </ng-container>
+
+    </div>
+  </ion-content>
+</div>

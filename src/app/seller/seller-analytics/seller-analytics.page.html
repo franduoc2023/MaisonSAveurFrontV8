@@ -1,0 +1,70 @@
+<div class="seller-analytics-page">
+
+  <ion-header class="seller-header" translucent="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/seller-dashboard"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Analytics</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content fullscreen="true">
+    <div class="seller-body">
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="loading-wrap">
+        <ion-spinner class="loading-spinner" name="dots"></ion-spinner>
+        <p>Loading...</p>
+      </div>
+
+      <!-- Error -->
+      <ion-item *ngIf="error" class="error-item" lines="none">
+        <ion-text color="danger">{{ error }}</ion-text>
+      </ion-item>
+
+      <!-- List -->
+      <ion-list *ngIf="!loading && items.length" class="seller-list">
+        <ion-item
+          *ngFor="let item of items; trackBy: trackById"
+          class="seller-item"
+          lines="none"
+        >
+
+          <!--  Thumbnail -->
+          <ion-thumbnail slot="start" class="thumb">
+            <img
+              [src]="item.product?.imageUrl || 'assets/img/placeholder.png'"
+              [alt]="displayName(item.product)"
+            />
+          </ion-thumbnail>
+
+          <!-- ✅ Name + meta -->
+          <ion-label>
+            <h2 class="title">
+              {{ displayName(item.product) }}
+            </h2>
+
+            <p class="meta">
+              {{ item.productType }} • Last recommended: {{ item.lastRecommendedAt | date:'short' }}
+            </p>
+          </ion-label>
+
+          <ion-badge slot="end" class="count-badge">
+            {{ item.recommendationCount }}
+          </ion-badge>
+
+        </ion-item>
+      </ion-list>
+
+      <!-- Empty -->
+      <ion-item *ngIf="!loading && items.length === 0"
+                class="empty-item"
+                lines="none">
+        <ion-label>No analytics data available.</ion-label>
+      </ion-item>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </ion-content>
+</div>
